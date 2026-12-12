@@ -1,0 +1,10 @@
+{
+  "venvPath": "C:\\Users\\91873\\AppData\\Local\\pypoetry\\Cache\\virtualenvs",
+  "venv": "migraflow-api-Lnvhk7vE-py3.13",
+  "extraPaths": [
+    ".",
+    "app",
+    "..\\agent",
+    "C:\\Users\\91873\\AppData\\Local\\pypoetry\\Cache\\virtualenvs\\migraflow-api-Lnvhk7vE-py3.13\\Lib\\site-packages"
+  ]
+}

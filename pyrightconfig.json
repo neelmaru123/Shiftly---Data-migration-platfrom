@@ -1,0 +1,29 @@
+{
+  "venvPath": "C:\\Users\\91873\\AppData\\Local\\pypoetry\\Cache\\virtualenvs",
+  "venv": "migraflow-api-Lnvhk7vE-py3.13",
+  "executionEnvironments": [
+    {
+      "root": "apps/api",
+      "extraPaths": [
+        "apps/api",
+        "apps/agent",
+        "C:\\Users\\91873\\AppData\\Local\\pypoetry\\Cache\\virtualenvs\\migraflow-api-Lnvhk7vE-py3.13\\Lib\\site-packages"
+      ]
+    },
+    {
+      "root": "apps/agent",
+      "extraPaths": [
+        "apps/agent",
+        "apps/agent/engine",
+        "C:\\Users\\91873\\AppData\\Local\\pypoetry\\Cache\\virtualenvs\\migraflow-agent-dtVi-Hmp-py3.13\\Lib\\site-packages"
+      ]
+    }
+  ],
+  "extraPaths": [
+    "apps/api",
+    "apps/agent",
+    "apps/agent/engine",
+    "C:\\Users\\91873\\AppData\\Local\\pypoetry\\Cache\\virtualenvs\\migraflow-api-Lnvhk7vE-py3.13\\Lib\\site-packages",
+    "C:\\Users\\91873\\AppData\\Local\\pypoetry\\Cache\\virtualenvs\\migraflow-agent-dtVi-Hmp-py3.13\\Lib\\site-packages"
+  ]
+}

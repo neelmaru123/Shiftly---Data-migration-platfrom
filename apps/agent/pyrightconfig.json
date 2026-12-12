@@ -1,0 +1,9 @@
+{
+  "venvPath": "C:\\Users\\91873\\AppData\\Local\\pypoetry\\Cache\\virtualenvs",
+  "venv": "migraflow-agent-dtVi-Hmp-py3.13",
+  "extraPaths": [
+    ".",
+    "engine",
+    "C:\\Users\\91873\\AppData\\Local\\pypoetry\\Cache\\virtualenvs\\migraflow-agent-dtVi-Hmp-py3.13\\Lib\\site-packages"
+  ]
+}

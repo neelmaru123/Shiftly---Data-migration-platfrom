@@ -1,0 +1,85 @@
+name: Deploy to AWS EC2
+
+on:
+  push:
+    branches:
+      - production
+  workflow_dispatch:
+
+concurrency:
+  group: production_deployment
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Deploy Application to EC2
+    if: github.repository == 'jtqtech/migraflow'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Deploy via SSH to EC2
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          port: 22
+          script_stop: true
+          script: |
+            echo "=== Acquiring deployment lock to prevent race conditions ==="
+            exec 200>/tmp/migraflow_deploy.lock
+            flock -x 200
+
+            echo "=== Navigating to project directory ==="
+            cd /home/ubuntu/migraflow || cd ~/migraflow || cd /home/ubuntu/Migraflow || cd ~/Migraflow
+            export COMPOSE_PROJECT_NAME=migraflow
+
+            echo "=== Pulling latest changes from branch: ${{ github.ref_name }} ==="
+            git fetch https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git ${{ github.ref_name }}
+            git checkout ${{ github.ref_name }}
+            git reset --hard FETCH_HEAD
+
+            echo "=== Ensuring valid production secrets in .env ==="
+            if [ -f .env ]; then
+              CURRENT_SEC=$(grep "^SECRET_KEY=" .env | cut -d'=' -f2- | tr -d '"'\'' ' || true)
+              if [ -z "$CURRENT_SEC" ] || [ ${#CURRENT_SEC} -lt 32 ] || echo "$CURRENT_SEC" | grep -qiE "change_me|change-me|default|super-secret|099b4b4c"; then
+                NEW_SEC=$(openssl rand -hex 32)
+                sed -i '/^SECRET_KEY=/d' .env
+                echo "SECRET_KEY=\"$NEW_SEC\"" >> .env
+                echo "Configured valid high-entropy SECRET_KEY in .env"
+              fi
+
+              CURRENT_JWT=$(grep "^JWT_SECRET_KEY=" .env | cut -d'=' -f2- | tr -d '"'\'' ' || true)
+              CURRENT_SEC_NOW=$(grep "^SECRET_KEY=" .env | cut -d'=' -f2- | tr -d '"'\'' ' || true)
+              if [ -z "$CURRENT_JWT" ] || [ ${#CURRENT_JWT} -lt 32 ] || [ "$CURRENT_JWT" = "$CURRENT_SEC_NOW" ] || echo "$CURRENT_JWT" | grep -qiE "change_me|change-me|default|jwt-super-secret|07e7dbe7"; then
+                NEW_JWT=$(openssl rand -hex 32)
+                sed -i '/^JWT_SECRET_KEY=/d' .env
+                echo "JWT_SECRET_KEY=\"$NEW_JWT\"" >> .env
+                echo "Configured valid high-entropy JWT_SECRET_KEY in .env"
+              fi
+            fi
+
+            echo "=== Pre-building updated Docker images (server stays active during build) ==="
+            docker compose build
+
+            echo "=== Seamlessly replacing and recreating containers ==="
+            docker compose down --remove-orphans || true
+            docker stop migration_platform_postgres migration_platform_redis migration_platform_api migration_platform_web 2>/dev/null || true
+            docker rm -f migration_platform_postgres migration_platform_redis migration_platform_api migration_platform_web 2>/dev/null || true
+            docker rm -f $(docker ps -aq --filter "name=migration_platform") 2>/dev/null || true
+            if ! docker compose up -d --force-recreate --remove-orphans; then
+              echo "=== Deployment failed! Printing API container logs ==="
+              docker logs migration_platform_api || true
+              docker compose logs --tail=50 || true
+              exit 1
+            fi
+
+            echo "=== Pruning dangling Docker build cache and images ==="
+            docker image prune -f
+
+            echo "=== Verifying running services ==="
+            docker compose ps
