@@ -1,12 +1,45 @@
 import os
-import secrets
-from typing import Any, List, Literal
-from dotenv import find_dotenv, load_dotenv
+from pathlib import Path
+from typing import Any, List, Literal, Tuple
+from dotenv import load_dotenv
 from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-# Automatically load .env variables into process os.environ for LangChain/LangSmith AI tracing
-load_dotenv(find_dotenv())
+
+def _resolve_env_files() -> Tuple[str, ...]:
+    """Resolve the active env file without leaking local .env values into production."""
+    explicit_env_file = os.getenv("ENV_FILE", "").strip()
+    is_prod = os.getenv("ENVIRONMENT", "").strip().lower() == "production"
+    target_name = explicit_env_file or (".env.production" if is_prod else ".env")
+
+    candidate_path = Path(target_name)
+    if candidate_path.is_absolute():
+        return (str(candidate_path),) if candidate_path.is_file() else ()
+
+    # Search current working directory, apps/api (parents[2]), and repo root (parents[4]) safely.
+    base_dirs = (Path.cwd(),) + tuple(Path(__file__).resolve().parents[2:5])
+    resolved: List[str] = []
+    seen = set()
+    for base_dir in base_dirs:
+        candidate = (base_dir / target_name).resolve()
+        if candidate.is_file() and str(candidate) not in seen:
+            seen.add(str(candidate))
+            resolved.append(str(candidate))
+
+    # Fall back to .env only if production mode was requested without a .env.production file.
+    if not resolved and not explicit_env_file and is_prod:
+        for base_dir in base_dirs:
+            fallback = (base_dir / ".env").resolve()
+            if fallback.is_file() and str(fallback) not in seen:
+                seen.add(str(fallback))
+                resolved.append(str(fallback))
+
+    return tuple(resolved)
+
+
+_ACTIVE_ENV_FILES = _resolve_env_files()
+for _env_path in _ACTIVE_ENV_FILES:
+    load_dotenv(_env_path, override=False)
 
 
 class Settings(BaseSettings):
@@ -43,6 +76,7 @@ class Settings(BaseSettings):
     API_V1_STR: str = "/api/v1"
 
     DATABASE_URL: str = "postgresql+asyncpg://postgres:postgres_password@localhost:5432/migration_platform"
+    DIRECT_DATABASE_URL: str | None = None
     REDIS_URL: str = "redis://redis:6379/0"
 
     # Google Gmail SMTP Settings
@@ -165,7 +199,7 @@ class Settings(BaseSettings):
         return self
 
     model_config = SettingsConfigDict(
-        env_file=("../../.env", "../.env", ".env"),
+        env_file=_ACTIVE_ENV_FILES,
         env_file_encoding="utf-8",
         extra="ignore",
     )

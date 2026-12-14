@@ -17,6 +17,7 @@ class Base(DeclarativeBase):
 engine = create_async_engine(
     settings.DATABASE_URL,
     echo=(settings.ENVIRONMENT == "development" and settings.LOG_LEVEL == "DEBUG"),
+    pool_pre_ping=True,
     future=True,
 )
 

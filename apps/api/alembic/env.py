@@ -22,8 +22,9 @@ config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-# Set database URL from Pydantic settings
-config.set_main_option("sqlalchemy.url", settings.DATABASE_URL.replace("%", "%%"))
+# Set database URL from Pydantic settings (prefer direct non-pooled connection for migrations)
+migration_db_url = settings.DIRECT_DATABASE_URL or settings.DATABASE_URL
+config.set_main_option("sqlalchemy.url", migration_db_url.replace("%", "%%"))
 
 target_metadata = Base.metadata
 

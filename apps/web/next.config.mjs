@@ -2,6 +2,18 @@
 const nextConfig = {
   reactStrictMode: true,
   output: 'standalone',
+  async rewrites() {
+    const backendOrigin = process.env.BACKEND_ORIGIN?.trim();
+    if (!backendOrigin) {
+      return [];
+    }
+    return [
+      {
+        source: '/api/v1/:path*',
+        destination: `${backendOrigin.replace(/\/$/, '')}/api/v1/:path*`,
+      },
+    ];
+  },
   async headers() {
     return [
       {
