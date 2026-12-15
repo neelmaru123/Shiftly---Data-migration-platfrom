@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Shield, ArrowLeft, Lock, FileText, Database, Server, RefreshCw, AlertCircle } from 'lucide-react';
 
 export const metadata = {
-  title: 'Privacy Notice — Migraflow',
+  title: 'Privacy Notice — Shiftly',
   description: 'UK GDPR and Data Protection Act 2018 Privacy Policy and Transparency Notice.',
 };
 
@@ -18,11 +18,11 @@ export default function PrivacyPage() {
             className="flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Return to Migraflow</span>
+            <span>Return to Shiftly</span>
           </Link>
           <div className="flex items-center gap-2">
             <span className="font-bold text-sm text-white uppercase tracking-tight">
-              Migra<span className="text-cyan-400">flow</span>
+              Shift<span className="text-cyan-400">ly</span>
             </span>
             <span className="text-[10px] font-mono uppercase bg-cyan-950/80 text-cyan-400 border border-cyan-800/60 px-2 py-0.5 rounded-full">
               UK GDPR Notice
@@ -48,7 +48,7 @@ export default function PrivacyPage() {
             </div>
           </div>
           <p className="text-sm text-zinc-300 leading-relaxed">
-            This Privacy Notice explains how Migraflow Platform (&ldquo;Migraflow&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) processes and protects your personal data when you visit our website, register an account, or deploy our database migration agents.
+            This Privacy Notice explains how Shiftly Platform (&ldquo;Shiftly&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) processes and protects your personal data when you visit our website, register an account, or deploy our database migration agents.
           </p>
         </div>
 
@@ -59,12 +59,12 @@ export default function PrivacyPage() {
               <span className="text-cyan-400 font-mono text-sm">01.</span> Data Controller Information
             </h2>
             <p>
-              The data controller responsible for personal data processed through Migraflow is:
+              The data controller responsible for personal data processed through Shiftly is:
             </p>
             <div className="p-4 rounded-xl bg-zinc-900/70 border border-zinc-800 font-mono text-xs space-y-1 text-zinc-300">
-              <p className="font-semibold text-white">Migraflow Platform Ltd</p>
+              <p className="font-semibold text-white">Shiftly Platform Ltd</p>
               <p>Privacy & Data Protection Office</p>
-              <p>Email: <a href="mailto:privacy@migraflow.io" className="text-cyan-400 hover:underline">privacy@migraflow.io</a></p>
+              <p>Email: <a href="mailto:privacy@shiftly.io" className="text-cyan-400 hover:underline">privacy@shiftly.io</a></p>
               <p>United Kingdom</p>
             </div>
           </section>
@@ -80,8 +80,8 @@ export default function PrivacyPage() {
                 <span>Your Customer &amp; Business Database Records Never Leave Your Network</span>
               </div>
               <p className="text-zinc-300 leading-relaxed">
-                Migraflow operates an <strong>agent-centric architecture</strong>. When you execute an ETL database migration, the migration engine runs locally inside a Docker container within your private infrastructure. Customer database rows, credentials, and sensitive payload data stream directly between your source and target databases through DuckDB/Polars streaming.
-                They are <strong>never transmitted to, stored in, or processed by Migraflow central cloud servers</strong>.
+                Shiftly operates an <strong>agent-centric architecture</strong>. When you execute an ETL database migration, the migration engine runs locally inside a Docker container within your private infrastructure. Customer database rows, credentials, and sensitive payload data stream directly between your source and target databases through DuckDB/Polars streaming.
+                They are <strong>never transmitted to, stored in, or processed by Shiftly central cloud servers</strong>.
               </p>
             </div>
           </section>
@@ -203,7 +203,7 @@ export default function PrivacyPage() {
             </h2>
             <p>
               If you have concerns about our processing of your personal data, we invite you to contact our Data Protection Office at{' '}
-              <a href="mailto:privacy@migraflow.io" className="text-cyan-400 hover:underline">privacy@migraflow.io</a>.
+              <a href="mailto:privacy@shiftly.io" className="text-cyan-400 hover:underline">privacy@shiftly.io</a>.
             </p>
             <p>
               You also have the right to lodge a complaint with the UK supervisory authority:

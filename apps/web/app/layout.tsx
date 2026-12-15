@@ -10,8 +10,8 @@ const inter = Inter({
 });
 
 export const metadata = {
-  title: 'Migraflow — AI Data Migration Platform',
-  description: 'Migraflow - High-performance schema translation & zero-OOM data migration engine',
+  title: 'Shiftly — AI Data Migration Platform',
+  description: 'Shiftly - High-performance schema translation & zero-OOM data migration engine',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

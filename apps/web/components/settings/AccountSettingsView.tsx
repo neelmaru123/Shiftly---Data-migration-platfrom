@@ -341,7 +341,7 @@ export const AccountSettingsView: React.FC = () => {
             <div className="p-3 rounded-xl bg-zinc-900/60 border border-zinc-800 flex items-center justify-between gap-4">
               <div className="flex items-center gap-2.5">
                 <Database className="w-4 h-4 text-emerald-400" />
-                <span className="text-xs font-mono text-zinc-300">migraflow_user_data_export.json</span>
+                <span className="text-xs font-mono text-zinc-300">shiftly_user_data_export.json</span>
               </div>
               <button
                 onClick={handleExportData}

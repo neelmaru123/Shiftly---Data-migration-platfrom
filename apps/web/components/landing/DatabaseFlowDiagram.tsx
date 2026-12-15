@@ -111,7 +111,7 @@ export default function DatabaseFlowDiagram() {
               </button>
             </div>
 
-            {/* Column 2: Migraflow AI Engine Node */}
+            {/* Column 2: Shiftly AI Engine Node */}
             <div className="relative z-10">
               <button
                 onClick={() => setSelectedNodeId('ai-engine')}
@@ -125,7 +125,7 @@ export default function DatabaseFlowDiagram() {
                   <Cpu className="w-5 h-5" />
                 </div>
                 <div className="font-bold text-xs text-white uppercase tracking-wider mb-1">
-                  Migraflow AI Engine
+                  Shiftly AI Engine
                 </div>
                 <div className="text-[11px] font-mono text-sky-400 font-medium">
                   Zero-OOM Streaming

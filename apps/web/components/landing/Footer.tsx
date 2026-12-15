@@ -31,10 +31,10 @@ export default function Footer() {
           <div className="flex flex-col items-center md:items-start text-center md:text-left gap-2.5">
             <Link href="/" className="flex items-center gap-2.5 group">
               <div className="w-8 h-8 rounded-none bg-sky-950/80 border border-sky-400/60 flex items-center justify-center text-sky-400 font-extrabold text-xs shadow-md shadow-sky-950/40 group-hover:border-sky-300 transition-colors">
-                M
+                S
               </div>
               <span className="font-bold text-base text-white uppercase tracking-tight">
-                Migra<span className="text-sky-400">flow</span>
+                Shift<span className="text-sky-400">ly</span>
               </span>
             </Link>
             <p className="text-xs font-mono text-zinc-500 max-w-xs leading-relaxed">
@@ -88,10 +88,10 @@ export default function Footer() {
         <div className="hidden md:flex w-full my-10 items-center justify-center overflow-hidden pointer-events-none select-none opacity-40 hover:opacity-70 transition-opacity duration-500">
           <div className="flex items-center justify-center gap-6 w-full">
             <div className="w-24 h-24 border border-sky-400/40 flex items-center justify-center text-transparent text-5xl font-black font-mono shrink-0">
-              <span className="[-webkit-text-stroke:1px_rgba(56,189,248,0.6)]">M</span>
+              <span className="[-webkit-text-stroke:1px_rgba(56,189,248,0.6)]">S</span>
             </div>
             <h2 className="text-[10vw] font-black uppercase tracking-tighter leading-none text-transparent [-webkit-text-stroke:1px_rgba(56,189,248,0.4)] whitespace-nowrap">
-              Migraflow
+              Shiftly
             </h2>
           </div>
         </div>
@@ -134,7 +134,7 @@ export default function Footer() {
 
           {/* Copyright */}
           <div className="text-zinc-500 text-center md:text-right text-[11px]">
-            &copy; {new Date().getFullYear()} Migraflow. All rights reserved.
+            &copy; {new Date().getFullYear()} Shiftly. All rights reserved.
           </div>
         </div>
       </div>

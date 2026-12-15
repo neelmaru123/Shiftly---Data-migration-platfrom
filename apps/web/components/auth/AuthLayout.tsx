@@ -42,10 +42,10 @@ export default function AuthLayout({
 
           <Link href="/" className="flex items-center gap-2">
             <div className="w-7 h-7 rounded-none bg-sky-950/80 backdrop-blur-xl border border-sky-400/40 flex items-center justify-center text-sky-400 font-extrabold text-xs">
-              M
+              S
             </div>
             <span className="font-bold text-sm tracking-tight text-white uppercase">
-              Migra<span className="text-sky-400">flow</span>
+              Shift<span className="text-sky-400">ly</span>
             </span>
           </Link>
         </div>
@@ -67,7 +67,7 @@ export default function AuthLayout({
 
         {/* Bottom Footer */}
         <div className="mt-4 pt-3 border-t border-sky-400/10 text-center text-xs font-mono text-zinc-500 relative z-10 shrink-0">
-          &copy; {new Date().getFullYear()} Migraflow. UK GDPR Compliant &bull; Secure Local Sessions.
+          &copy; {new Date().getFullYear()} Shiftly. UK GDPR Compliant &bull; Secure Local Sessions.
         </div>
       </div>
     </div>

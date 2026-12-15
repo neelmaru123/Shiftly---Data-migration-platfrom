@@ -110,7 +110,7 @@ export default function ForgotPasswordForm() {
       ) : (
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <p className="text-xs text-zinc-400 leading-relaxed">
-            Enter the email address associated with your Migraflow account and we will send you a secure link to reset your password.
+            Enter the email address associated with your Shiftly account and we will send you a secure link to reset your password.
           </p>
 
           {/* Email Field */}

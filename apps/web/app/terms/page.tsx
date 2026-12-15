@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { FileText, ArrowLeft, CheckCircle2, ShieldCheck, Scale, AlertTriangle } from 'lucide-react';
 
 export const metadata = {
-  title: 'Terms of Service — Migraflow',
-  description: 'Terms of Service and Customer Agreement for Migraflow Platform.',
+  title: 'Terms of Service — Shiftly',
+  description: 'Terms of Service and Customer Agreement for Shiftly Platform.',
 };
 
 export default function TermsPage() {
@@ -18,11 +18,11 @@ export default function TermsPage() {
             className="flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Return to Migraflow</span>
+            <span>Return to Shiftly</span>
           </Link>
           <div className="flex items-center gap-2">
             <span className="font-bold text-sm text-white uppercase tracking-tight">
-              Migra<span className="text-cyan-400">flow</span>
+              Shift<span className="text-cyan-400">ly</span>
             </span>
             <span className="text-[10px] font-mono uppercase bg-zinc-800 text-zinc-300 border border-zinc-700 px-2 py-0.5 rounded-full">
               Legal Terms
@@ -48,7 +48,7 @@ export default function TermsPage() {
             </div>
           </div>
           <p className="text-sm text-zinc-300 leading-relaxed">
-            Please read these Terms of Service carefully before creating an account or deploying Migraflow migration agents. By accessing or using the platform, you agree to be bound by these terms.
+            Please read these Terms of Service carefully before creating an account or deploying Shiftly migration agents. By accessing or using the platform, you agree to be bound by these terms.
           </p>
         </div>
 
@@ -59,8 +59,8 @@ export default function TermsPage() {
               <span className="text-cyan-400 font-mono text-sm">01.</span> Service Scope &amp; Architecture
             </h2>
             <p>
-              Migraflow provides an automated schema discovery, AI-assisted migration planning, and local agent execution control plane. 
-              The actual data transformation and streaming occurs locally on your host environment via the Migraflow Docker Agent.
+              Shiftly provides an automated schema discovery, AI-assisted migration planning, and local agent execution control plane. 
+              The actual data transformation and streaming occurs locally on your host environment via the Shiftly Docker Agent.
             </p>
           </section>
 
@@ -89,7 +89,7 @@ export default function TermsPage() {
                 <span>Mandatory Pre-Migration Database Backups</span>
               </div>
               <p className="leading-relaxed">
-                While Migraflow provides dry runs, schema verification checkpoints, and atomic batch staging, database migrations inherently interact with live storage. You agree to create a full, verified backup of all source and target databases prior to initiating any production migration run.
+                While Shiftly provides dry runs, schema verification checkpoints, and atomic batch staging, database migrations inherently interact with live storage. You agree to create a full, verified backup of all source and target databases prior to initiating any production migration run.
               </p>
             </div>
           </section>

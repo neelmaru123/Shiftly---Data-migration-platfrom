@@ -3,8 +3,8 @@ import AuthLayout from '../../components/auth/AuthLayout';
 import ResetPasswordForm from '../../components/auth/ResetPasswordForm';
 
 export const metadata = {
-  title: 'Reset Password | Migraflow Platform',
-  description: 'Choose a new password for your Migraflow account',
+  title: 'Reset Password | Shiftly Platform',
+  description: 'Choose a new password for your Shiftly account',
 };
 
 const AUTH_SPLINE_URL = 'https://my.spline.design/flow-vD4AAB4End71ev0QfMLT00qI/';

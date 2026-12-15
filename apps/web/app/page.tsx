@@ -7,9 +7,9 @@ import WorkflowSteps from '../components/landing/WorkflowSteps';
 import Footer from '../components/landing/Footer';
 
 export const metadata = {
-  title: 'Migraflow | High-Performance Database Schema & ETL Migration Platform',
+  title: 'Shiftly | High-Performance Database Schema & ETL Migration Platform',
   description:
-    'Automate database schema translation and execute zero-OOM chunked streaming ETL across PostgreSQL, MySQL, MongoDB, and flat files with Migraflow.',
+    'Automate database schema translation and execute zero-OOM chunked streaming ETL across PostgreSQL, MySQL, MongoDB, and flat files with Shiftly.',
 };
 
 export default function LandingPage() {

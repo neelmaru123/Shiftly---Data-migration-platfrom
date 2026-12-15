@@ -2,7 +2,7 @@ import React from 'react';
 import { AccountSettingsView } from '@/components/settings/AccountSettingsView';
 
 export const metadata = {
-  title: 'Account Settings — Migraflow',
+  title: 'Account Settings — Shiftly',
   description: 'Manage account profile, credentials, and data export.',
 };
 

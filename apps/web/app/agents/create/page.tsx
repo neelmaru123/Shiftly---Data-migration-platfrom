@@ -301,7 +301,7 @@ export default function AgentCreatePage() {
 
       {/* Page Footer */}
       <footer className="border-t border-zinc-900 py-6 text-center text-xs font-mono text-zinc-500">
-        Migraflow Platform • On-Premise Docker Agent Setup
+        Shiftly Platform • On-Premise Docker Agent Setup
       </footer>
     </div>
   );

@@ -9,9 +9,9 @@ export interface CookiePreferences {
   decidedAt?: string;
 }
 
-const STORAGE_KEY = 'migraflow_cookie_consent';
-const EVENT_NAME = 'migraflow-cookie-consent-updated';
-const OPEN_MODAL_EVENT = 'migraflow-open-cookie-settings';
+const STORAGE_KEY = 'shiftly_cookie_consent';
+const EVENT_NAME = 'shiftly-cookie-consent-updated';
+const OPEN_MODAL_EVENT = 'shiftly-open-cookie-settings';
 
 const DEFAULT_PREFERENCES: CookiePreferences = {
   necessary: true,

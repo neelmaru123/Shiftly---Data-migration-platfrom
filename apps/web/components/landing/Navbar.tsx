@@ -43,10 +43,10 @@ export default function Navbar() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2.5 group">
             <div className="w-8 h-8 rounded-none bg-sky-950/80 backdrop-blur-xl border border-sky-400/40 flex items-center justify-center text-sky-400 font-extrabold text-sm tracking-widest group-hover:border-sky-300 transition-colors">
-              M
+              S
             </div>
             <span className="font-bold text-base tracking-tight text-white uppercase">
-              Migra<span className="text-sky-400">flow</span>
+              Shift<span className="text-sky-400">ly</span>
             </span>
           </Link>
 
