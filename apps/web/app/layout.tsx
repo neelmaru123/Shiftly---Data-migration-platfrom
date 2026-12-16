@@ -2,6 +2,7 @@ import './globals.css';
 import StoreProvider from '../providers/StoreProvider';
 import { Inter } from 'next/font/google';
 import { CookieConsentBanner } from '@/components/common/CookieConsentBanner';
+import { Analytics } from '@vercel/analytics/next';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
           <CookieConsentBanner />
         </StoreProvider>
+        <Analytics />
       </body>
     </html>
   );
